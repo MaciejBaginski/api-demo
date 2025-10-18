@@ -8,6 +8,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.scheduling.annotation.Async;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.HttpStatusCodeException;
+import org.springframework.web.client.ResourceAccessException;
 import org.springframework.web.client.RestTemplate;
 
 import java.time.Duration;
@@ -38,16 +39,20 @@ public class EmployeeClient {
             ResponseEntity<EmployeeDto> response = restTemplate.getForEntity(url, EmployeeDto.class);
 
             if (!response.getStatusCode().is2xxSuccessful() || response.getBody() == null) {
-                throw new EmployeeClientException("Bad response: " + response.getStatusCode(), null);
+                return CompletableFuture.failedFuture(new EmployeeClientException(
+                        String.format("Bad response for employee with id: [%d]: %s", id, response.getStatusCode()), null));
             }
 
             return CompletableFuture.completedFuture(response.getBody());
-        }
-        catch (HttpStatusCodeException ex) {
-            throw new EmployeeClientException("Invalid response (" + ex.getStatusCode() + "): " + ex.getResponseBodyAsString(), ex);
-        }
-        catch (Exception ex) {
-            throw new EmployeeClientException("Unexpected error fetching employee", ex);
+        } catch (HttpStatusCodeException ex) {
+            return CompletableFuture.failedFuture(new EmployeeClientException(
+                    String.format("Invalid response for employee with id: [%d] - (%s): %s", id, ex.getStatusCode(), ex.getResponseBodyAsString()), ex));
+        } catch (ResourceAccessException ex) {
+            return CompletableFuture.failedFuture(new EmployeeClientException(
+                    String.format("I/O exception happened when trying to fetch employee with id: [%d]: %s", id, ex.getCause()), ex));
+        } catch (Exception ex) {
+            return CompletableFuture.failedFuture(new EmployeeClientException(
+                    String.format("Error when fetching employee with id: [%d]", id), ex));
         }
     }
 }

@@ -14,6 +14,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Objects;
 import java.util.Set;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.CompletionException;
@@ -42,21 +43,22 @@ public class ProjectService {
         return projectMapper.toDto(project, getEmployeesForProject(id, project.getEmployeeIds()));
     }
 
-    private List<EmployeeDto> getEmployeesForProject(Long id, Set<Long> employeeIds) {
-        try {
-            return employeeIds.stream()
-                    .map(employeeClient::getEmployeeById)
-                    .map(CompletableFuture::join)
-                    .toList();
-        } catch (CompletionException e) {
-            if (e.getCause() instanceof EmployeeClientException) {
-                log.error("Exception occurred when fetching employee: {}", e.getMessage(), e.getCause());
-                throw new ExternalServiceException("Failed to fetch data from external service for requested project", id);
-            } else {
-                log.error("Unexpected error occurred when fetching employee: {}", e.getMessage(), e);
-                throw new ExternalServiceException("Unexpected error occurred during processing request for requested project", id);
-            }
+    private List<EmployeeDto> getEmployeesForProject(Long projectId, Set<Long> employeeIds) {
+        List<EmployeeDto> employeeDtos = employeeIds.stream()
+                .map(employeeClient::getEmployeeById)
+                .map(future -> future.exceptionally(ex -> {
+                    log.error("Failed to fetch employee for project with id: [{}]: {}", projectId, ex);
+                    return null;
+                }))
+                .map(CompletableFuture::join)
+                .filter(Objects::nonNull)
+                .toList();
+
+        if (employeeIds.size() != employeeDtos.size()) {
+            throw new ExternalServiceException("Some employee data could not be retrieved for requested project", projectId);
         }
+
+        return employeeDtos;
     }
 }
 
