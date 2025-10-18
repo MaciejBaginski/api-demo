@@ -38,16 +38,16 @@ public class EmployeeClient {
             ResponseEntity<EmployeeDto> response = restTemplate.getForEntity(url, EmployeeDto.class);
 
             if (!response.getStatusCode().is2xxSuccessful() || response.getBody() == null) {
-                throw new EmployeeClientException("Bad response: " + response.getStatusCode(), id, null);
+                throw new EmployeeClientException("Bad response: " + response.getStatusCode(), null);
             }
 
             return CompletableFuture.completedFuture(response.getBody());
         }
         catch (HttpStatusCodeException ex) {
-            throw new EmployeeClientException("Invalid response (" + ex.getStatusCode() + "): " + ex.getResponseBodyAsString(), id, ex);
+            throw new EmployeeClientException("Invalid response (" + ex.getStatusCode() + "): " + ex.getResponseBodyAsString(), ex);
         }
         catch (Exception ex) {
-            throw new EmployeeClientException("Unexpected error fetching employee", id, ex);
+            throw new EmployeeClientException("Unexpected error fetching employee", ex);
         }
     }
 }

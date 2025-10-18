@@ -35,7 +35,7 @@ public class GlobalExceptionHandler {
     }
 
     @ExceptionHandler(ExternalServiceException.class)
-    public ResponseEntity<Map<String, Object>> handleEmployeeClientException(ExternalServiceException ex) {
+    public ResponseEntity<Map<String, Object>> handleExternalServiceException(ExternalServiceException ex) {
         return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
                 .body(Map.of(
                         "error", "Error happened when trying to fetch data from external service",

@@ -62,7 +62,7 @@ services:
       DB_PASS: ${PROJECT_DB_PASS}
       DB_DDL_AUTO: validate
       SPRING_PROFILES_ACTIVE: docker
-      EMPLOYEE_SERVICE_URL: http://employee-service:8080/api/employees
+      EMPLOYEE_SERVICE_URL: http://employee-service:8080/employees
     depends_on:
       - project-db
     ports:

@@ -6,7 +6,7 @@ spring:
   jpa:
     hibernate:
       ddl-auto: ${DB_DDL_AUTO:validate}
-    show-sql: true
+    show-sql: false
 
 server:
   port: 8080
@@ -17,4 +17,4 @@ logging:
 
 employee:
   service:
-    url: ${EMPLOYEE_SERVICE_URL:http://localhost:8081/api/employees}
+    url: ${EMPLOYEE_SERVICE_URL:http://localhost:8081/employees}

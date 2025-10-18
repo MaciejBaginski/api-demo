@@ -1,5 +1,6 @@
 package com.codetask.service;
 
+import com.codetask.exception.EmployeeClientException;
 import com.codetask.exception.ExternalServiceException;
 import com.codetask.exception.MissingDatabaseRecordException;
 import com.codetask.client.EmployeeClient;
@@ -15,6 +16,7 @@ import org.springframework.stereotype.Service;
 import java.util.List;
 import java.util.Set;
 import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.CompletionException;
 
 @Service
 @Log4j2
@@ -41,16 +43,20 @@ public class ProjectService {
     }
 
     private List<EmployeeDto> getEmployeesForProject(Long id, Set<Long> employeeIds) {
-        return employeeIds.stream()
-                .map(employeeClient::getEmployeeById)
-                .map(future -> future.exceptionally(
-                        ex -> {
-                            log.error("Exception occurred when fetching employee: {}", ex.getMessage(), ex);
-                            throw new ExternalServiceException("Failed to fetch data from external service for requested project", id);
-                        }
-                ))
-                .map(CompletableFuture::join)
-                .toList();
+        try {
+            return employeeIds.stream()
+                    .map(employeeClient::getEmployeeById)
+                    .map(CompletableFuture::join)
+                    .toList();
+        } catch (CompletionException e) {
+            if (e.getCause() instanceof EmployeeClientException) {
+                log.error("Exception occurred when fetching employee: {}", e.getMessage(), e.getCause());
+                throw new ExternalServiceException("Failed to fetch data from external service for requested project", id);
+            } else {
+                log.error("Unexpected error occurred when fetching employee: {}", e.getMessage(), e);
+                throw new ExternalServiceException("Unexpected error occurred during processing request for requested project", id);
+            }
+        }
     }
 }
 
