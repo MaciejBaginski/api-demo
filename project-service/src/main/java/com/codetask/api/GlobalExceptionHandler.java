@@ -1,5 +1,8 @@
-package com.codetask.exception;
+package com.codetask.api;
 
+import com.codetask.exception.EmployeeClientException;
+import com.codetask.exception.ExternalServiceException;
+import com.codetask.exception.MissingDatabaseRecordException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ExceptionHandler;
@@ -23,6 +26,21 @@ public class GlobalExceptionHandler {
                 + Optional.ofNullable(ex.getRequiredType()).map(Class::getSimpleName).orElse("[Unknown]"));
 
         return ResponseEntity.badRequest().body(body);
+    }
+
+    @ExceptionHandler(MissingDatabaseRecordException.class)
+    public ResponseEntity<Map<String, Object>> handleMissingRecordException(MissingDatabaseRecordException ex) {
+        return ResponseEntity.status(HttpStatus.NOT_FOUND)
+                .body(Map.of("error", ex.getRecordType() + " not found", "requestedId", ex.getRequestedId()));
+    }
+
+    @ExceptionHandler(ExternalServiceException.class)
+    public ResponseEntity<Map<String, Object>> handleEmployeeClientException(ExternalServiceException ex) {
+        return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                .body(Map.of(
+                        "error", "Error happened when trying to fetch data from external service",
+                        "requestedId", ex.getRequestedId(),
+                        "details", ex.getMessage()));
     }
 
     @ExceptionHandler(Exception.class)
