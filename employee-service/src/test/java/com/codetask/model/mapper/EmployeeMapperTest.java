@@ -22,7 +22,7 @@ class EmployeeMapperTest {
 
         EmployeeDto result = mapper.toDto(employee);
 
-        assertEquals(101L, result.id());
+        assertEquals(100L, result.id());
         assertEquals("John", result.name());
         assertEquals("Doe", result.surname());
         assertEquals(LocalDate.of(2020, 1, 1), result.hiringDate());

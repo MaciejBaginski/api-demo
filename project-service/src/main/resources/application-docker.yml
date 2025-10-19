@@ -18,3 +18,12 @@ logging:
 employee:
   service:
     url: ${EMPLOYEE_SERVICE_URL:http://localhost:8081/employees}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health, info, metrics
+  metrics:
+    tags:
+      application: project-service
