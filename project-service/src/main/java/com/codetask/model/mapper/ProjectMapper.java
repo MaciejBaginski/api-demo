@@ -12,6 +12,5 @@ public class ProjectMapper {
 
     public ProjectDto toDto(Project project, List<EmployeeDto> employeeDtoList) {
         return new ProjectDto(project.getId(), project.getName(), employeeDtoList);
-
     }
 }

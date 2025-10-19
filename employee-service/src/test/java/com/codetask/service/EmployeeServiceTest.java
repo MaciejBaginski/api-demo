@@ -1,6 +1,6 @@
 package com.codetask.service;
 
-import com.codetask.exception.MissingDatabaseRecord;
+import com.codetask.exception.MissingDatabaseRecordException;
 import com.codetask.model.dto.EmployeeDto;
 import com.codetask.model.entity.Employee;
 import com.codetask.model.entity.Role;
@@ -47,11 +47,11 @@ class EmployeeServiceTest {
 
         EmployeeDto result = employeeService.getEmployeeById(100L);
 
-        assertEquals(100L, dto.id());
-        assertEquals("John", dto.name());
-        assertEquals("Doe", dto.surname());
-        assertEquals(LocalDate.of(2020, 1, 1), dto.hiringDate());
-        assertEquals("Developer", dto.role());
+        assertEquals(100L, result.id());
+        assertEquals("John", result.name());
+        assertEquals("Doe", result.surname());
+        assertEquals(LocalDate.of(2020, 1, 1), result.hiringDate());
+        assertEquals("Developer", result.role());
     }
 
     @Test
@@ -59,7 +59,7 @@ class EmployeeServiceTest {
         when(employeeRepository.findById(999L)).thenReturn(Optional.empty());
 
         assertThatThrownBy(() -> employeeService.getEmployeeById(999L))
-                .isInstanceOf(MissingDatabaseRecord.class)
+                .isInstanceOf(MissingDatabaseRecordException.class)
                 .hasFieldOrPropertyWithValue("recordType", "Employee")
                 .hasFieldOrPropertyWithValue("requestedId", 999L);
     }

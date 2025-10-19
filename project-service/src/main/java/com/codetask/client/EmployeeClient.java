@@ -3,7 +3,8 @@ package com.codetask.client;
 import com.codetask.exception.EmployeeClientException;
 import com.codetask.model.dto.EmployeeDto;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.boot.web.client.RestTemplateBuilder;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
 import org.springframework.scheduling.annotation.Async;
 import org.springframework.stereotype.Service;
@@ -11,7 +12,7 @@ import org.springframework.web.client.HttpStatusCodeException;
 import org.springframework.web.client.ResourceAccessException;
 import org.springframework.web.client.RestTemplate;
 
-import java.time.Duration;
+import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
 
 @Service
@@ -21,14 +22,10 @@ public class EmployeeClient {
     private final String employeeServiceUrl;
 
     public EmployeeClient(
-            RestTemplateBuilder restTemplateBuilder,
+            RestTemplate restTemplate,
             @Value("${employee.service.url}") String employeeServiceUrl) {
 
-        this.restTemplate = restTemplateBuilder
-                .connectTimeout(Duration.ofSeconds(2))
-                .readTimeout(Duration.ofSeconds(3))
-                .build();
-
+        this.restTemplate = restTemplate;
         this.employeeServiceUrl = employeeServiceUrl;
     }
 
@@ -40,16 +37,24 @@ public class EmployeeClient {
 
             if (!response.getStatusCode().is2xxSuccessful() || response.getBody() == null) {
                 return CompletableFuture.failedFuture(new EmployeeClientException(
-                        String.format("Bad response for employee with id: [%d]: %s", id, response.getStatusCode()), null));
+                        String.format("Bad response for employee with id: [%d]: - (%s) with body: %s",
+                                id,
+                                response.getStatusCode(),
+                                response.getBody())));
             }
 
             return CompletableFuture.completedFuture(response.getBody());
         } catch (HttpStatusCodeException ex) {
             return CompletableFuture.failedFuture(new EmployeeClientException(
-                    String.format("Invalid response for employee with id: [%d] - (%s): %s", id, ex.getStatusCode(), ex.getResponseBodyAsString()), ex));
+                    String.format("Invalid response for employee with id: [%d] - (%s): %s",
+                            id,
+                            ex.getStatusCode(),
+                            ex.getResponseBodyAsString()), ex));
         } catch (ResourceAccessException ex) {
             return CompletableFuture.failedFuture(new EmployeeClientException(
-                    String.format("I/O exception happened when trying to fetch employee with id: [%d]: %s", id, ex.getCause()), ex));
+                    String.format("I/O exception happened when trying to fetch employee with id: [%d]: %s",
+                            id,
+                            Optional.of(ex).map(Exception::getCause).orElse(ex)), ex));
         } catch (Exception ex) {
             return CompletableFuture.failedFuture(new EmployeeClientException(
                     String.format("Error when fetching employee with id: [%d]", id), ex));

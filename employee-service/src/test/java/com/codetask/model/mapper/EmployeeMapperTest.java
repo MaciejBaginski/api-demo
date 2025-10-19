@@ -20,12 +20,12 @@ class EmployeeMapperTest {
         Role role = new Role(1L, "Developer");
         Employee employee = new Employee(100L, "John", "Doe", LocalDate.of(2020, 1, 1), role);
 
-        EmployeeDto dto = mapper.toDto(employee);
+        EmployeeDto result = mapper.toDto(employee);
 
-        assertEquals(101L, dto.id());
-        assertEquals("John", dto.name());
-        assertEquals("Doe", dto.surname());
-        assertEquals(LocalDate.of(2020, 1, 1), dto.hiringDate());
-        assertEquals("Developer", dto.role());
+        assertEquals(101L, result.id());
+        assertEquals("John", result.name());
+        assertEquals("Doe", result.surname());
+        assertEquals(LocalDate.of(2020, 1, 1), result.hiringDate());
+        assertEquals("Developer", result.role());
     }
 }

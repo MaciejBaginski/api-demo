@@ -1,6 +1,6 @@
 package com.codetask.api;
 
-import com.codetask.exception.MissingDatabaseRecord;
+import com.codetask.exception.MissingDatabaseRecordException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ExceptionHandler;
@@ -26,8 +26,8 @@ public class GlobalExceptionHandler {
         return ResponseEntity.badRequest().body(body);
     }
 
-    @ExceptionHandler(MissingDatabaseRecord.class)
-    public ResponseEntity<Map<String, Object>> handleMissingRecordException(MissingDatabaseRecord ex) {
+    @ExceptionHandler(MissingDatabaseRecordException.class)
+    public ResponseEntity<Map<String, Object>> handleMissingRecordException(MissingDatabaseRecordException ex) {
         return ResponseEntity.status(HttpStatus.NOT_FOUND)
                 .body(Map.of("error", ex.getRecordType() + " not found", "requestedId", ex.getRequestedId()));
     }

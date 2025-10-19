@@ -1,6 +1,6 @@
 package com.codetask.service;
 
-import com.codetask.exception.MissingDatabaseRecord;
+import com.codetask.exception.MissingDatabaseRecordException;
 import com.codetask.model.dto.EmployeeDto;
 import com.codetask.model.mapper.EmployeeMapper;
 import com.codetask.repository.EmployeeRepository;
@@ -23,6 +23,6 @@ public class EmployeeService {
         return employeeRepository
                 .findById(id)
                 .map(employeeMapper::toDto)
-                .orElseThrow( () -> new MissingDatabaseRecord("Employee", id));
+                .orElseThrow( () -> new MissingDatabaseRecordException("Employee", id));
     }
 }

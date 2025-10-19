@@ -1,6 +1,6 @@
 package com.codetask.api.endpoints;
 
-import com.codetask.exception.MissingDatabaseRecord;
+import com.codetask.exception.MissingDatabaseRecordException;
 import com.codetask.model.dto.EmployeeDto;
 import com.codetask.service.EmployeeService;
 import org.junit.jupiter.api.Test;
@@ -28,7 +28,6 @@ public class EmployeeControllerTest {
     @Test
     void shouldReturnEmployeeById() throws Exception {
         EmployeeDto dto = new EmployeeDto(101L, "John", "Doe", LocalDate.of(2020, 1, 1), "Developer");
-        System.out.println("EmployeeService mock: " + employeeService);
 
         Mockito.when(employeeService.getEmployeeById(101L)).thenReturn(dto);
 
@@ -36,13 +35,15 @@ public class EmployeeControllerTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.id").value(101))
                 .andExpect(jsonPath("$.name").value("John"))
-                .andExpect(jsonPath("$.role").value("Developer"));
+                .andExpect(jsonPath("$.surname").value("Doe"))
+                .andExpect(jsonPath("$.role").value("Developer"))
+                .andExpect(jsonPath("$.hiringDate").value(LocalDate.of(2020, 1, 1).toString()));
     }
 
     @Test
     void shouldHandleMissingEmployee() throws Exception {
         Mockito.when(employeeService.getEmployeeById(99L))
-                .thenThrow(new MissingDatabaseRecord("Employee", 99L));
+                .thenThrow(new MissingDatabaseRecordException("Employee", 99L));
 
         mockMvc.perform(get("/employees/99"))
                 .andExpect(status().isNotFound())
