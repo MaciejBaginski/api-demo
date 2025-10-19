@@ -45,7 +45,7 @@ public class EmployeeControllerTest {
         Mockito.when(employeeService.getEmployeeById(99L))
                 .thenThrow(new MissingDatabaseRecordException("Employee", 99L));
 
-        mockMvc.perform(get("/employees/99"))
+        mockMvc.perform(get("/employees/{id}", 99L))
                 .andExpect(status().isNotFound())
                 .andExpect(jsonPath("$.error").value("Employee not found"))
                 .andExpect(jsonPath("$.requestedId").value(99));
@@ -53,7 +53,7 @@ public class EmployeeControllerTest {
 
     @Test
     void shouldHandleInvalidUriParameter() throws Exception {
-        mockMvc.perform(get("/employees/abc"))
+        mockMvc.perform(get("/employees/{id}", "abc"))
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.error").value("Invalid parameter"))
                 .andExpect(jsonPath("$.parameter").value("employeeId"))

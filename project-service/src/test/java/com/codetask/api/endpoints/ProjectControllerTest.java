@@ -34,7 +34,7 @@ class ProjectControllerTest {
 
         Mockito.when(projectService.getProjectById(101L)).thenReturn(projectDto);
 
-        mockMvc.perform(get("/projects/{id}", 101))
+        mockMvc.perform(get("/projects/{id}", 101L))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.id").value(101))
                 .andExpect(jsonPath("$.name").value("Project Test"))
@@ -50,7 +50,7 @@ class ProjectControllerTest {
         Mockito.when(projectService.getProjectById(99L))
                 .thenThrow(new MissingDatabaseRecordException("Project", 99L));
 
-        mockMvc.perform(get("/projects/99"))
+        mockMvc.perform(get("/projects/{projectId}", 99L))
                 .andExpect(status().isNotFound())
                 .andExpect(jsonPath("$.error").value("Project not found"))
                 .andExpect(jsonPath("$.requestedId").value(99));
@@ -58,7 +58,7 @@ class ProjectControllerTest {
 
     @Test
     void shouldHandleInvalidUriParameter() throws Exception {
-        mockMvc.perform(get("/projects/abc"))
+        mockMvc.perform(get("/projects/{projectId}", "abc"))
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.error").value("Invalid parameter"))
                 .andExpect(jsonPath("$.parameter").value("projectId"))
@@ -74,7 +74,7 @@ class ProjectControllerTest {
         mockMvc.perform(get("/projects/{projectId}", 101L))
                 .andExpect(status().isInternalServerError())
                 .andExpect(jsonPath("$.error").value("Error happened when trying to fetch data from external service"))
-                .andExpect(jsonPath("$.requestedId").value(101L))
+                .andExpect(jsonPath("$.requestedId").value(101))
                 .andExpect(jsonPath("$.details").value("Failed to fetch data from external service"));
     }
 }

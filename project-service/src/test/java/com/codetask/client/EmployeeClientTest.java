@@ -96,7 +96,6 @@ class EmployeeClientTest {
 
     @Test
     void shouldThrowWhenUnexpectedExceptionOccurs() {
-        // Mock server that throws a generic runtime exception
         mockServer.expect(requestTo("http://test-service/employees/101"))
                 .andRespond(request -> { throw new RuntimeException("Something weird happened"); });
 
