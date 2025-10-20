@@ -13,7 +13,7 @@
 	<version>0.0.1-SNAPSHOT</version>
     <packaging>pom</packaging>
     <name>api-demo</name>
-	<description>Parent module for REST API demo app</description>
+	<description>REST API demo app</description>
 
     <modules>
         <module>employee-service</module>

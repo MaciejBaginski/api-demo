@@ -17,8 +17,8 @@ services:
 
   employee-service:
     build:
-      context: employee-service
-      dockerfile: Dockerfile
+      context: .
+      dockerfile: employee-service/Dockerfile
     container_name: employee-service
     environment:
       DB_HOST: ${EMPLOYEE_DB_HOST}
@@ -26,8 +26,8 @@ services:
       DB_NAME: ${EMPLOYEE_DB_NAME}
       DB_USER: ${EMPLOYEE_DB_USER}
       DB_PASS: ${EMPLOYEE_DB_PASS}
-      DB_DDL_AUTO: validate
-      SPRING_PROFILES_ACTIVE: docker
+      DB_DDL_AUTO: ${EMPLOYEE_DB_DDL_AUTO}
+      SPRING_PROFILES_ACTIVE: ${EMPLOYEE_SPRING_PROFILES_ACTIVE}
     depends_on:
       - employee-db
     ports:
@@ -51,8 +51,8 @@ services:
 
   project-service:
     build:
-      context: project-service
-      dockerfile: Dockerfile
+      context: .
+      dockerfile: project-service/Dockerfile
     container_name: project-service
     environment:
       DB_HOST: ${PROJECT_DB_HOST}
@@ -60,9 +60,9 @@ services:
       DB_NAME: ${PROJECT_DB_NAME}
       DB_USER: ${PROJECT_DB_USER}
       DB_PASS: ${PROJECT_DB_PASS}
-      DB_DDL_AUTO: validate
-      SPRING_PROFILES_ACTIVE: docker
-      EMPLOYEE_SERVICE_URL: http://employee-service:8080/employees
+      DB_DDL_AUTO: ${PROJECT_DB_DDL_AUTO}
+      SPRING_PROFILES_ACTIVE: ${PROJECT_SPRING_PROFILES_ACTIVE}
+      EMPLOYEE_SERVICE_URL: ${PROJECT_EMPLOYEE_SERVICE_URL}
     depends_on:
       - project-db
     ports:
