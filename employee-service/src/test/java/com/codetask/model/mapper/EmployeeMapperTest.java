@@ -3,7 +3,6 @@ package com.codetask.model.mapper;
 import com.codetask.model.dto.EmployeeDto;
 import com.codetask.model.entity.Employee;
 import com.codetask.model.entity.Role;
-import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.mapstruct.factory.Mappers;
 

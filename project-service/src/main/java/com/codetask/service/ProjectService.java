@@ -1,9 +1,8 @@
 package com.codetask.service;
 
-import com.codetask.exception.EmployeeClientException;
+import com.codetask.client.EmployeeClient;
 import com.codetask.exception.ExternalServiceException;
 import com.codetask.exception.MissingDatabaseRecordException;
-import com.codetask.client.EmployeeClient;
 import com.codetask.model.dto.EmployeeDto;
 import com.codetask.model.dto.ProjectDto;
 import com.codetask.model.entity.Project;
@@ -17,7 +16,6 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Set;
 import java.util.concurrent.CompletableFuture;
-import java.util.concurrent.CompletionException;
 
 @Service
 @Log4j2

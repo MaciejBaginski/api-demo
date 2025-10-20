@@ -1,6 +1,5 @@
 package com.codetask.api;
 
-import com.codetask.exception.EmployeeClientException;
 import com.codetask.exception.ExternalServiceException;
 import com.codetask.exception.MissingDatabaseRecordException;
 import org.springframework.http.HttpStatus;
