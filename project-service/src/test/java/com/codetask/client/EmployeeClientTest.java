@@ -59,8 +59,8 @@ class EmployeeClientTest {
     @Test
     void shouldReturnEmployeeSuccessfully() {
         String body = """
-            {"id":101,"name":"John","surname":"Doe","hiringDate":"2020-01-01","role":"Developer"}
-            """;
+                {"id":101,"name":"John","surname":"Doe","hiringDate":"2020-01-01","role":"Developer"}
+                """;
 
         mockServer.expect(requestTo("http://test-service/employees/101"))
                 .andRespond(withSuccess(body, MediaType.APPLICATION_JSON));
@@ -91,7 +91,9 @@ class EmployeeClientTest {
     @Test
     void shouldThrowWhenTimeoutOccurs() {
         mockServer.expect(requestTo("http://test-service/employees/101"))
-                .andRespond(request -> { throw new ResourceAccessException("Timeout!"); });
+                .andRespond(request -> {
+                    throw new ResourceAccessException("Timeout!");
+                });
 
         CompletableFuture<EmployeeDto> future = employeeClient.getEmployeeById(101L);
 
@@ -105,7 +107,9 @@ class EmployeeClientTest {
     @Test
     void shouldThrowWhenUnexpectedExceptionOccurs() {
         mockServer.expect(requestTo("http://test-service/employees/101"))
-                .andRespond(request -> { throw new RuntimeException("Something weird happened"); });
+                .andRespond(request -> {
+                    throw new RuntimeException("Something weird happened");
+                });
 
         CompletableFuture<EmployeeDto> future = employeeClient.getEmployeeById(101L);
 

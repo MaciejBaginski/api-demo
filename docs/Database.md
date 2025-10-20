@@ -33,14 +33,14 @@ Database for `project-service` consist of two tables, joined by FK:
 - **projects**
 
 | Column | Type           | Constraints   |
-| :----- | :------------- | :------------ |
+|:-------|:---------------|:--------------|
 | `id`   | `BIGINT`       | `PRIMARY KEY` |
 | `name` | `VARCHAR(100)` | `NOT NULL`    |
 
 - **project_assignments**
 
 | Column                    | Type     | Constraints                              |
-| :------------------------ | :------- | :--------------------------------------- |
+|:--------------------------|:---------|:-----------------------------------------|
 | `project_id`              | `BIGINT` | `NOT NULL`, `FOREIGN KEY → projects(id)` |
 | `employee_id`             | `BIGINT` | `NOT NULL`                               |
 | *(composite primary key)* | —        | `PRIMARY KEY (project_id, employee_id)`  |

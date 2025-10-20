@@ -3,12 +3,16 @@
 ## `employee-service`
 
 ### `GET /employees/{id}`
- 
-Params: 
-- `id` - id of the employee, for which service should return data if available (example data contains ids in inclusive range of 100-107)
+
+Params:
+
+- `id` - id of the employee, for which service should return data if available (example data contains ids in inclusive
+  range of 100-107)
 
 Response:
+
 - if request is valid and data exists it will return full set of data about selected employee with `200 OK` status:
+
 ```
 GET /employees/101
 
@@ -20,7 +24,9 @@ GET /employees/101
     "role": "Developer"
 }
 ```
+
 - if data is not available it will return message with `404 NOT FOUND` status:
+
 ```
 GET /employees/10
 
@@ -31,6 +37,7 @@ GET /employees/10
 ```
 
 - if id passed was invalid it will return message with details with `400 BAD REQUEST` status:
+
 ```
 GET /employees/abc
 
@@ -47,10 +54,15 @@ GET /employees/abc
 ### `GET /projects/{id}`
 
 Params:
-- `id` - id of the project, for which service should return data if available (example data contains ids in inclusive range of 1001-1004)
+
+- `id` - id of the project, for which service should return data if available (example data contains ids in inclusive
+  range of 1001-1004)
 
 Response:
-- if request is valid and data exists it will return full set of data about selected project, together with employee data, with `200 OK` status:
+
+- if request is valid and data exists it will return full set of data about selected project, together with employee
+  data, with `200 OK` status:
+
 ```
 GET /projects/1004
 
@@ -75,7 +87,9 @@ GET /projects/1004
     ]
 }
 ```
+
 - if data is not available it will return message with `404 NOT FOUND` status:
+
 ```
 GET /projects/10
 
@@ -86,6 +100,7 @@ GET /projects/10
 ```
 
 - if id passed was invalid it will return message with details with `400 BAD REQUEST` status:
+
 ```
 GET /projects/abc
 
@@ -97,7 +112,9 @@ GET /projects/abc
 }
 ```
 
-- if request will fail due to issues related to communication/data between services it will return message with details with `500 INTERNAL SERVER ERROR` status:
+- if request will fail due to issues related to communication/data between services it will return message with details
+  with `500 INTERNAL SERVER ERROR` status:
+
 ```
 GET /projects/1004 (timeout on employee-service)
 
@@ -107,4 +124,5 @@ GET /projects/1004 (timeout on employee-service)
     "details": "Some employee data could not be retrieved for requested project"
 }
 ```
+
 (Details will be logged in the service)

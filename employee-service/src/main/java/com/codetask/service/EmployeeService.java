@@ -23,6 +23,6 @@ public class EmployeeService {
         return employeeRepository
                 .findById(id)
                 .map(employeeMapper::toDto)
-                .orElseThrow( () -> new MissingDatabaseRecordException("Employee", id));
+                .orElseThrow(() -> new MissingDatabaseRecordException("Employee", id));
     }
 }
